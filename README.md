@@ -33,26 +33,38 @@ Accuracy alone can be misleading because failures are relatively rare. Review th
 predictive-maintainance/
 ├── ai4i2020.csv
 ├── main.py
+├── predict.py
+├── model.pkl             # generated locally after running main.py
 ├── requirements.txt
+├── Predictive_Maintenance_Final_Project_Report.pdf
+├── Predictive_Maintenance_Project_Presentation.pptx
 └── README.md
 ```
 
 ## Setup and run
+
 1. Install Python 3.10 or later.
-2. Install dependencies:
+2. Open a terminal in the project folder.
+3. Install dependencies:
    ```bash
    pip install -r requirements.txt
    ```
-3. Keep `ai4i2020.csv` in the same folder as `main.py`.
-4. Run:
+4. Train the model and save the pipeline:
    ```bash
    python main.py
    ```
+   This creates `model.pkl` in the same folder.
+5. Run a sample prediction:
+   ```bash
+   python predict.py
+   ```
 
-The script prints data checks, model evaluation, cross-validation results, feature importance, and a sample prediction.
+Keep `ai4i2020.csv`, `main.py`, `predict.py`, and `model.pkl` in the same project folder. The `model.pkl` file is generated on the local computer and is not included in the repository by default.
+
+The training script prints data checks, model evaluation, cross-validation results, feature importance, and a sample prediction. The prediction script loads the saved pipeline and predicts the sample machine's failure class.
 
 ## Limitations
 This is an educational prototype evaluated on a synthetic benchmark dataset. It is not validated for safety-critical or real factory deployment. Real-world use would require site-specific data, monitoring, calibration, and expert validation.
 
 ## Tools
-Python, Pandas, Matplotlib, Seaborn, and Scikit-learn.
+Python, Pandas, Matplotlib, Seaborn, Scikit-learn, and Joblib.
