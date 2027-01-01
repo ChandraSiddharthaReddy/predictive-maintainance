@@ -1,5 +1,6 @@
 from pathlib import Path
 
+import joblib
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
@@ -90,6 +91,12 @@ print("\nTRAINING RECORDS:", len(X_train))
 print("TESTING RECORDS:", len(X_test))
 
 model.fit(X_train, y_train)
+
+# Save the complete preprocessing + model pipeline for later predictions.
+MODEL_PATH = Path(__file__).resolve().parent / "model.pkl"
+joblib.dump(model, MODEL_PATH)
+print(f"\nSaved trained model to: {MODEL_PATH}")
+
 y_pred = model.predict(X_test)
 
 print("\nMODEL EVALUATION")
