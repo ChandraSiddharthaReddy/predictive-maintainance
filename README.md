@@ -16,19 +16,18 @@ This project uses industrial machine sensor measurements to predict whether equi
 The failure-mode indicator columns (TWF, HDF, PWF, OSF, RNF) are excluded from model inputs to reduce target leakage.
 
 ## 3. Project workflow
-1. Load the dataset using Pandas.
-2. Inspect the dataset and check its structure and data quality.
-3. Select the sensor features and target column.
-4. Preprocess the categorical `Type` feature using one-hot encoding.
-5. Split the data into training and testing sets using a stratified 80:20 split.
-6. Train a Random Forest classifier with 100 trees and class weighting.
-7. Evaluate the model using accuracy, confusion matrix, precision, recall, F1-score, and cross-validation.
-8. Review feature importance to understand which sensor inputs contribute most to predictions.
-9. Save the complete preprocessing and trained model pipeline as `model.pkl`.
-10. Load the saved pipeline in `predict.py` and predict the failure class for sample new-machine sensor data.
+1. Load and inspect the dataset using Pandas.
+2. Preprocess the categorical `Type` feature using one-hot encoding.
+3. Split data using a stratified 80:20 train/test split.
+4. Train a class-weighted Random Forest classifier.
+5. Evaluate accuracy, confusion matrix, precision, recall, F1-score, and cross-validation.
+6. Review feature importance.
+7. Save the preprocessing and model pipeline as `model.pkl`.
+8. Use `predict.py` for a command-line sample prediction.
+9. Use `dashboard.py` for an interactive Streamlit dashboard.
 
-## 4. Model and reported evaluation
-A scikit-learn Pipeline combines one-hot encoding and a Random Forest classifier.
+## 4. Model and recorded evaluation
+The scikit-learn Pipeline combines one-hot encoding and a Random Forest classifier.
 
 Using the project's recorded 80:20 stratified train/test split:
 - Test accuracy: **98.15%**
@@ -45,6 +44,7 @@ predictive-maintainance/
 ├── ai4i2020.csv
 ├── main.py
 ├── predict.py
+├── dashboard.py
 ├── model.pkl
 ├── requirements.txt
 ├── Predictive_Maintenance_Final_Project_Report.pdf
@@ -57,39 +57,40 @@ Note: `model.pkl` is generated locally when `main.py` runs successfully. It is n
 ## 6. Installation and execution
 
 ### Step 1: Install Python
-Install Python 3.10 or later.
+Install Python 3.10 or later, using a version supported by the installed packages.
 
 ### Step 2: Download the project
-Download the repository ZIP from GitHub and extract it, or clone the repository:
 ```bash
 git clone https://github.com/ChandraSiddharthaReddy/predictive-maintainance.git
 cd predictive-maintainance
 ```
 
 ### Step 3: Install dependencies
-Open a terminal in the project folder and run:
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 4: Train and evaluate the model
-Run:
+### Step 4: Train and save the model
+Make sure `ai4i2020.csv` is in the project folder, then run:
 ```bash
 python main.py
-```
-The script checks and processes the data, trains and evaluates the model, displays feature importance and a sample prediction, and saves `model.pkl` in the project folder.
+``
+This trains and evaluates the model and creates `model.pkl`.
 
-### Step 5: Predict for a sample new machine
-After `model.pkl` has been created, run:
+### Step 5: Run the command-line prediction
 ```bash
 python predict.py
-```
-The prediction script loads the saved pipeline and prints either `Prediction: Machine Failure` or `Prediction: No Machine Failure` for the sample sensor values defined in `predict.py`.
+``
 
-Keep `ai4i2020.csv`, `main.py`, `predict.py`, and the generated `model.pkl` in the same project folder.
+### Step 6: Launch the Streamlit dashboard
+After `model.pkl` exists, run:
+```bash
+streamlit run dashboard.py
+``
+Streamlit opens the dashboard in a browser. It includes a dataset overview, feature importance, and a form for entering sensor readings and viewing a model prediction.
 
 ## 7. Tools and libraries
-Python, Pandas, Matplotlib, Seaborn, Scikit-learn, and Joblib.
+Python, Pandas, Matplotlib, Seaborn, Scikit-learn, Joblib, and Streamlit.
 
 ## 8. Limitations
-This is an educational prototype evaluated on a synthetic benchmark dataset. It is not validated for safety-critical or real factory deployment. Real-world use would require site-specific data, monitoring, calibration, and expert validation.
+This is an educational prototype evaluated on a synthetic benchmark dataset. It is not validated for safety-critical or real factory deployment. Real-world use would require site-specific data, monitoring, calibration, and expert validation. Dashboard probabilities are model estimates, not guarantees.
